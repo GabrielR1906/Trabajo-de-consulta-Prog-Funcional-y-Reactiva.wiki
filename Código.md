@@ -1,53 +1,68 @@
-Inicialmente se crea una función definida llamada integracion, la cual tiene como parámetros un valor a de tipo Double, un valor b de tipo Double y una función llamada f que tiene como parámetro un valor de tipo Double y devuelve un Double. Esta función llamada integracion devuelve un Double
+Inicialmente se crea una función definida llamada ``integracion``, la cual tiene como parámetros un valor ``a`` de tipo ``Double``, un valor ``b`` de tipo ``Double`` y una función llamada ``f`` que tiene como parámetro un valor de tipo ``Double`` y devuelve un ``Double``. Esta función llamada ``integracion`` devuelve un ``Double``
 
      def integracion(a: Double, b: Double, f: Double => Double): Double  = {
        (b - a) * ((f(a) + 4 * f((a + b) / 2) + f(b)) / 6)
      }
 
+![captura 4](https://github.com/GabrielR1906/Trabajo-de-consulta-Prog-Funcional-y-Reactiva/assets/115769618/e2fce1b9-aab0-4a5c-ba2a-94e992e1f40a)
 
-//1.
+1.
 
-def f1(x: Double): Double = -math.pow(x, 2) + 8 * x - 12
-integracion(3,5,f1)
+Posteriormente se define otra función con el nombre ``f1``, la cual recibe como parámetro un valor ``x`` de tipo ``Double`` y devuelve otro ``Double``. La operación de esta función está definida en la imagen anterior. Posterior a la realización de la función, se llama a la función integración, enviando como parámetros los 2 valores dados en la imagen que son ``3``  y ``5``, cada uno será recibido en la función integracion como ``a`` y ``b`` respectivamente, y el último parámetro será ``f1``, la cuál será recibida en la función ``integracion`` como ``f``. En esta función se usa la función ``math.pow()``, la cual es usada para elevar un número, por ejemplo:  ``math.pow(x, 2)``  sirve para elevar ``x`` al cuadrado (x^2).
 
-
-//2.
-def f2(x:Double): Double = 3 * math.pow(x, 2)
-integracion(0,2,f2)
+     def f1(x: Double): Double = -math.pow(x, 2) + 8 * x - 12
+     integracion(3,5,f1)
 
 
-//3.
+2.
 
-def f3(x:Double): Double = x + 2 * math.pow(x, 2) - math.pow(x, 3) + 5 * math.pow(x,4)
-integracion(-1,1,f3)
+A continuación se continúa con el siguiente ejercico, en este caso se sigue usando la función ``math.pow()``. El nombre de la función es ``f2``, esto con el objetivo de diferenciar cada función y que no se repitan los nombres. En este ejercico los valores de ``a`` y ``b`` serán ``0`` y ``2`` respectivamente, por lo tanto al llamar a la función ``integración``, los parámetros que se le enviará son ``0, 2, f2``
 
-
-//4.
-
-def f4(x:Double): Double = (2 * x + 1) / (math.pow(x, 2) + x)
-integracion(1,2,f4)
+     def f2(x:Double): Double = 3 * math.pow(x, 2)
+     integracion(0,2,f2)
 
 
-//5.
+3.
 
-def f5(x: Double): Double= math.pow(2.7182818284, x)
-integracion(0,1,f5)
+En este ejercicio se define una función ``f3``, y los valores de ``a`` y ``b`` serán ``-1`` y ``1``. Por lo tanto al llamar a la función ``integracion``, se le dará los parámetros: ``-1, 1, f3``.
 
-
-//6.
-
-def f6(x:Double): Double = 1 / math.sqrt(x - 1)
-integracion(2,3,f6)
+     def f3(x:Double): Double = x + 2 * math.pow(x, 2) - math.pow(x, 3) + 5 * math.pow(x,4)
+     integracion(-1,1,f3)
 
 
-//7.
+4.
 
-def f7(x: Double): Double = 1 / (1 + math.pow(x, 2))
-integracion(0,1,f7)
+En este ejercicio se define una función ``f4``, y los valores de ``a`` y ``b`` serán ``1`` y ``2``. Por lo tanto al llamar a la función ``integracion``, se le dará los parámetros: ``1, 2, f4``. 
+
+     def f4(x:Double): Double = (2 * x + 1) / (math.pow(x, 2) + x)
+     integracion(1,2,f4)
 
 
-//3. Calcula el error que se presenta en cada aproximación. El error es igual al valor
-//absoluto de la resta entre el valor esperado y el valor obtenido,
+5.
+
+En este ejercicio se define una función ``f5``. En este caso se necesitaba usar el ``número e (Número de Euler)``, por lo que se utilizó su valor aproximado, el cuál es: ``2.7182818284``. Los valores de ``a`` y ``b`` serán ``0`` y ``1``. Por lo tanto al llamar a la función ``integracion``, se le dará los parámetros: ``0, 1, f5``.
+
+     def f5(x: Double): Double= math.pow(2.7182818284, x)
+     integracion(0,1,f5)
+
+
+6.
+
+En este ejercicio se define una función ``f6``. En este caso es necesario realizar una raíz cuadrada, para lo cual se podía ralizar de varias formas, algunas de ellas son usar la función ``math.pow()`` de la siguiente manera: ``math.pow((x - 1), 1/2)`` o también se puede usar una función para la raíz cuadrada, la cual es ``math.sqrt()`` de la siguiente manera ``math.sqrt(x - 1)``, en este ejercició usé la función ``math.sqrt()``. Los valores de ``a`` y ``b`` serán ``2`` y ``3``. Por lo tanto al llamar a la función ``integracion``, se le dará los parámetros: ``2, 3, f6``. 
+
+     def f6(x:Double): Double = 1 / math.sqrt(x - 1)
+     integracion(2,3,f6)
+
+
+7.
+
+En este ejercicio se define una función ``f7``, y los valores de ``a`` y ``b`` serán ``0`` y ``1``. Por lo tanto al llamar a la función ``integracion``, se le dará los parámetros: ``0, 1, f7``.
+
+     def f7(x: Double): Double = 1 / (1 + math.pow(x, 2))
+     integracion(0,1,f7)
+
+
+Para calcular el error que se presenta en cada aproximación, es necesario usar la fórmulae la resta entre el valor esperado y el valor obtenido,
 def errorAproximacion (valorEsperado: Double, valorObtenido: Double): Double = {
   math.abs(valorEsperado - valorObtenido)
 }
