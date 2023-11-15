@@ -62,21 +62,55 @@ En este ejercicio se define una función ``f7``, y los valores de ``a`` y ``b`` 
      integracion(0,1,f7)
 
 
-Para calcular el error que se presenta en cada aproximación, es necesario usar la fórmulae la resta entre el valor esperado y el valor obtenido,
-def errorAproximacion (valorEsperado: Double, valorObtenido: Double): Double = {
-  math.abs(valorEsperado - valorObtenido)
-}
-//1.
-val errorAproximacion1 = errorAproximacion(7.33, integracion(3,5,f1))
-//2.
-val errorAproximacion2 = errorAproximacion(8, integracion(0,2,f2))
-//3.
-val errorAproximacion3 = errorAproximacion(3.333, integracion(-1,1,f3))
-//4.
-val errorAproximacion4 = errorAproximacion(1.09861, integracion(1,2,f4))
-//5.
-val errorAproximacion5 = errorAproximacion(1.71828, integracion(0,1,f5))
-//6.
-val errorAproximacion6 = errorAproximacion(0.828427, integracion(2,3,f6))
-//7.
-val errorAproximacion7 = errorAproximacion(0.785398, integracion(0,1,f7))
+Para calcular el error que se presenta en cada aproximación, es necesario usar la fórmula: El error es igual al valor absoluto de la resta entre el valor esperado y el valor obtenido. ``|valorEsperado - valorObtenido|``
+
+Para pasar esto a código, lo primero es definir una función llamada ``errorAproximacion``, la cual tiene como parámetos el valor esperado, que está dado en cada ejercicio de la imagen presentada anteriormente, y el valor obtenido, que fue el resultado de los procesos realizados anteriormente.
+
+El valor esperado es el valor ``valorEsperado`` de tipo ``Double`` y el valor obtenido es el valor ``valorObtenido`` de tipo ``Double``. La función ``errorAproximacion`` devolverá un valor de tipo ``Double``. En la función ``errorAproximacion`` se está usando la función ``math.abs()``, la cuál sirve para obtener el valor absoluto de un valor, por lo tanto se está calculando el valor absoluto de la resta entre el valor esperado y el valor obtenido.
+
+     def errorAproximacion (valorEsperado: Double, valorObtenido: Double): Double = {
+       math.abs(valorEsperado - valorObtenido)
+     }
+
+1.
+
+En este ejercicio se está almacenando el resultado de usar la función ``errorAproximacion`` en el valor ``errorAproximacion1``. La función ``errorAproximacion`` tiene como parámetros ``7.33``, que es el ``valorEsperado`` y el resultado de la función ``integración`` con los parámetros ``3, 5, f1`` es el ``valorObtenido``.
+
+     val errorAproximacion1 = errorAproximacion(7.33, integracion(3,5,f1))
+
+2.
+
+En este ejercicio se está almacenando el resultado de usar la función ``errorAproximacion`` en el valor ``errorAproximacion2``. La función ``errorAproximacion`` tiene como parámetros ``8``, que es el ``valorEsperado`` y el resultado de la función ``integración`` con los parámetros ``0, 2, f2`` es el ``valorObtenido``.
+
+     val errorAproximacion2 = errorAproximacion(8, integracion(0,2,f2))
+
+3.
+
+En este ejercicio se está almacenando el resultado de usar la función ``errorAproximacion`` en el valor ``errorAproximacion3``. La función ``errorAproximacion`` tiene como parámetros ``3.333``, que es el ``valorEsperado`` y el resultado de la función ``integración`` con los parámetros ``-1, 1, f3`` es el ``valorObtenido``.
+
+     val errorAproximacion3 = errorAproximacion(3.333, integracion(-1,1,f3))
+
+4.
+
+En este ejercicio se está almacenando el resultado de usar la función ``errorAproximacion`` en el valor ``errorAproximacion4``. La función ``errorAproximacion`` tiene como parámetros ``1.09861``, que es el ``valorEsperado`` y el resultado de la función ``integración`` con los parámetros ``1, 2, f4`` es el ``valorObtenido``.
+
+     val errorAproximacion4 = errorAproximacion(1.09861, integracion(1,2,f4))
+
+5.
+
+En este ejercicio se está almacenando el resultado de usar la función ``errorAproximacion`` en el valor ``errorAproximacion5``. La función ``errorAproximacion`` tiene como parámetros ``1.71828``, que es el ``valorEsperado`` y el resultado de la función ``integración`` con los parámetros ``0, 1, f5`` es el ``valorObtenido``.
+
+     val errorAproximacion5 = errorAproximacion(1.71828, integracion(0,1,f5))
+
+6.
+
+En este ejercicio se está almacenando el resultado de usar la función ``errorAproximacion`` en el valor ``errorAproximacion6``. La función ``errorAproximacion`` tiene como parámetros ``0.828427``, que es el ``valorEsperado`` y el resultado de la función ``integración`` con los parámetros ``2, 3, f6`` es el ``valorObtenido``.
+     val errorAproximacion6 = errorAproximacion(0.828427, integracion(2,3,f6))
+
+7.
+
+En este ejercicio se está almacenando el resultado de usar la función ``errorAproximacion`` en el valor ``errorAproximacion2``. La función ``errorAproximacion`` tiene como parámetros ``0.785398``, que es el ``valorEsperado`` y el resultado de la función ``integración`` con los parámetros ``0, 1, f7`` es el ``valorObtenido``.
+
+     val errorAproximacion7 = errorAproximacion(0.785398, integracion(0,1,f7))
+
+De esta forma se calcula el error en la aproximación.
